@@ -37,7 +37,7 @@ Talk to <@qu.key>Vera</>
 
 `{0}`, `%s`, `%1$s`, `{F}`, `{M}`, `<action=...>`, `<color=...>`, `<@...>` ve `</>` gibi işaretler oyun tarafından yorumlanır. Cinsiyet dallarını birleştirme; iki dalın metnini ayrı tut. Satır sonları, sekmeler ve baştaki/sondaki boşluklar da kayıt biçiminin parçası olabilir.
 
-Bu projenin doğrulayıcısı korunan işaretlerin sırasını da karşılaştırır. Literal yüzde ifadelerinde bilinen üç yanlış eşleşme, yalnız ilgili kimlik ve tam özgün kaynak eşleştiğinde ele alınır; gerçek yer tutucu kontrolü genel olarak gevşetilmez.
+Bu projenin doğrulayıcısı korunan işaretlerin sırasını da karşılaştırır. Yüzde ifadelerinde yanlış eşleşmeler kayda özel olarak denetlenir. Örneğin İngilizcedeki `50% chance` ile Türkçedeki `%50` için hem kaynak hem çeviri özeti doğrulanır; gerçek yer tutucu kontrolü genel olarak gevşetilmez.
 
 ## Dil ve terim kontrolü
 

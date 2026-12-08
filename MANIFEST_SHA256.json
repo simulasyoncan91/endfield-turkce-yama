@@ -1,8 +1,8 @@
 {
   "schema": "endfield.public_distribution_manifest.v1",
-  "version": "0.2.0",
-  "source_build": 27950529,
-  "translated": 135729,
+  "version": "0.3.0",
+  "source_build": 29286495,
+  "translated": 142554,
   "files": [
     {
       "path": ".gitattributes",
@@ -46,8 +46,8 @@
     },
     {
       "path": "Kur.ps1",
-      "bytes": 2525,
-      "sha256": "a305e4ccc65b587a60acd55b2cf2086cd585a8d9ba310945726a8ff95edaac12"
+      "bytes": 2877,
+      "sha256": "9de8fa8aeef5fd2eec0ee7a6a1cf4f8a4e8b2951d48b5d14230b90332bf9e9ca"
     },
     {
       "path": "LICENSE",
@@ -56,8 +56,8 @@
     },
     {
       "path": "README.md",
-      "bytes": 9349,
-      "sha256": "72874378a6f929d540ab74ea1c20f87f450eceda159e5267401216f5e9e926c1"
+      "bytes": 9396,
+      "sha256": "c0e494bfd5ddce03d00f53a79c15603d7bb311df5ff2f7ce78d0e80b9b0964d6"
     },
     {
       "path": "SECURITY.md",
@@ -71,13 +71,13 @@
     },
     {
       "path": "Turkce-Ile-Baslat.ps1",
-      "bytes": 6589,
-      "sha256": "4758c102a848ed1f42a0c7d96072292f8b6c12f5dabc80414dfc052209cd6aea"
+      "bytes": 6450,
+      "sha256": "b2b35396b6d82080ae16d257832e968ba2953d0b21453a6794cf23c18d523877"
     },
     {
       "path": "Yenile-Ceviri.ps1",
-      "bytes": 18018,
-      "sha256": "131eed199c584e238314bd013e507dff84664866b90f50f5bda2674ab9e4dd53"
+      "bytes": 17958,
+      "sha256": "13f377c03b70a1eb98c1cca1a55579f6f4e977c0e691565228b0db33f94072be"
     },
     {
       "path": "bin/Find-Endfield.ps1",
@@ -86,8 +86,8 @@
     },
     {
       "path": "bin/Update-TranslationCatalog.ps1",
-      "bytes": 9211,
-      "sha256": "2aaff536643fb78385b1a85e91fec466c274f402b19f7885fbf4954cc520e197"
+      "bytes": 9941,
+      "sha256": "94d405288fedd22522df33c5fb9c6cd561ce97f655cc9f2c0911322d1388fe33"
     },
     {
       "path": "bin/VfsBridge.ps1",
@@ -136,8 +136,8 @@
     },
     {
       "path": "bin/translation_core.py",
-      "bytes": 27100,
-      "sha256": "5f4e6fdd355c81ce4ad5e8af793de2003adfb68ea5d2519cf3bd672c37d8930e"
+      "bytes": 28116,
+      "sha256": "4144b096be1ac657bd76398c4b4062615ebd155b588fa991edffc9b3c2db2e00"
     },
     {
       "path": "docs/AMAC_VE_TEKNIK_ACIKLAMA.md",
@@ -146,8 +146,8 @@
     },
     {
       "path": "docs/CEVIRI_NASIL_YAPILIR.md",
-      "bytes": 4570,
-      "sha256": "9af8249a391c28343a709ba8fc634a8d51467288e184d4a6dd4047b495dab342"
+      "bytes": 4619,
+      "sha256": "be15d10364eb44c2bedf27a905888cbac11a42579f672ab385bc0bec734ce95e"
     },
     {
       "path": "docs/KATKI.md",
@@ -156,13 +156,13 @@
     },
     {
       "path": "docs/MANUEL_KURULUM.md",
-      "bytes": 6524,
-      "sha256": "43fce18d0a7f523d1d2262315a14417c591bb9b6a6c56c9f29b600036a69d37c"
+      "bytes": 6521,
+      "sha256": "09e1138b91a2c0adefe7a3a33e98e6d75b56770ec2c19bfb45b67ec005bbfc0a"
     },
     {
       "path": "docs/SURUM_NOTLARI.md",
-      "bytes": 2959,
-      "sha256": "ad9c032e0ceedace12beaadb4215253b47beddb66601b97bf7173f8971f85df2"
+      "bytes": 4256,
+      "sha256": "2a4f63a7ad4df3c677034ab109cb5bcf60bfcf23994c69784bbfc693faf2aa8c"
     },
     {
       "path": "docs/THIRD_PARTY_NOTICES.md",
@@ -186,8 +186,8 @@
     },
     {
       "path": "tests/test_current_channel.py",
-      "bytes": 2446,
-      "sha256": "ba142fdbaef6e0878c8f8548ff5fa5d0f56d7b00b19923c9fd76036bb7ba1095"
+      "bytes": 4566,
+      "sha256": "fac30b42a4c084861e3e9c4b5c4a3e64b1e27b334cb12ac9a7e7ae9e5705bb33"
     },
     {
       "path": "tests/test_discovery.ps1",
@@ -221,8 +221,8 @@
     },
     {
       "path": "tests/test_wrapper.ps1",
-      "bytes": 6294,
-      "sha256": "9d48d9374d61f3050addfaa48c5ee80106fab2fa3fc798820388d3a288745cbb"
+      "bytes": 8060,
+      "sha256": "5c789d84abb0af77fcd7b36eccbd812897cebd55d2babd3356e6d035df66af6f"
     },
     {
       "path": "translations/catalog.json",
@@ -231,18 +231,18 @@
     },
     {
       "path": "translations/current/catalog.json",
-      "bytes": 42767930,
-      "sha256": "0c4115f786b36763b5d976e1506ab7ee22ed5c91649265b48cad55611528fa5b"
+      "bytes": 44955737,
+      "sha256": "89dedefffc71526687945e625bee02134cfe878f7b4ebc070cf9d0645a3e1b71"
     },
     {
       "path": "translations/current/latest.json",
       "bytes": 223,
-      "sha256": "c412fccb5024261f87e06c9d0ea2b61cf97728c20d63dc3ec4ce1b31cc3c302f"
+      "sha256": "bc8837248402914c929ada505450d7a2f077180a8d63f2edaec78be53ba7fea9"
     },
     {
       "path": "translations/current/progress.json",
-      "bytes": 223,
-      "sha256": "48d2b45c9f5723170c5c5a136d1cd190664b97a99863087e2304a9d4fe50f921"
+      "bytes": 155,
+      "sha256": "bd3560e4acfa72c7df723cbac6ef751a75f414ef90a3317a3a8741c865ba9e96"
     },
     {
       "path": "translations/latest.json",
@@ -253,6 +253,21 @@
       "path": "translations/progress.json",
       "bytes": 516,
       "sha256": "a3507590467c4b0f02ed762c8c7f2b4bfe518b22ae3494beecf502f4e33f6510"
+    },
+    {
+      "path": "translations/v0.3/catalog.json",
+      "bytes": 44957425,
+      "sha256": "0000fb86b6d013fc452f58072738dd24fdd95dc7d1139c74e766f3e476c56643"
+    },
+    {
+      "path": "translations/v0.3/latest.json",
+      "bytes": 220,
+      "sha256": "6f7421c1dea212ac2c2d88f055f591e7ea727287ab0700fc43c3d9fc1f17e38b"
+    },
+    {
+      "path": "translations/v0.3/progress.json",
+      "bytes": 155,
+      "sha256": "d612d2d2a2dd2a23ddd7fc11d77a4ae6b80cd82aec0679fbdc6d9267909dd244"
     }
   ]
 }

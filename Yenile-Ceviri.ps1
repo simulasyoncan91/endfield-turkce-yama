@@ -22,9 +22,9 @@ $GameData=[IO.Path]::GetFullPath($GameData)
 if(-not(Test-Path -LiteralPath (Join-Path $GameData 'StreamingAssets\VFS'))){throw 'Gecerli Endfield_Data/VFS bulunamadi.'}
 if($StateRoot.StartsWith($GameData+[IO.Path]::DirectorySeparatorChar,[StringComparison]::OrdinalIgnoreCase)-or $StateRoot -eq $GameData){throw 'Ceviri durumu oyun klasorunun disinda olmali.'}
 if(-not $Catalog){
- $configured=if($config -and $config.ApprovedCatalog){[string]$config.ApprovedCatalog}else{'translations/current/catalog.json'}
- if(($configured -replace '\\','/') -eq 'translations/catalog.json'){$configured='translations/current/catalog.json'}
- $Catalog=Join-Path $runtimeRoot $configured
+ . (Join-Path $runtimeRoot 'bin\Update-TranslationCatalog.ps1')
+ $configured=Get-EndfieldConfiguredCatalog -RepositoryRoot $runtimeRoot -Configured $config.ApprovedCatalog
+ $Catalog=[IO.Path]::GetFullPath($configured,$runtimeRoot)
 }
 $Catalog=(Resolve-Path -LiteralPath $Catalog).Path
 [void][IO.Directory]::CreateDirectory($StateRoot)

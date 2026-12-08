@@ -1,5 +1,13 @@
 # Sürüm notları
 
+## v0.3.0
+
+Epic PC’nin 29286495 numaralı sürümünde 175.562 dil tablosu kaydının 142.554’ü için Türkçe karşılık doğrulandı. Önceki yayına göre 7.161 çeviri kimliği eklendi, 336 eski kimlik güncel çeviri listesinden çıktı. Net artış 6.825 kayıt. Karakter aramasının geri sayımı, fabrika görünümündeki fare komutları ve Yarasız Liao’nun adı toplam 20 metinde düzeltildi.
+
+Yama, üç üretim ipucu ve iki kart açıklamasındaki yüzde 50 olasılığı Türkçede `%50` biçiminde gösterir. v0.2.0 kurucusu aynı beş İngilizce cümledeki yüzde işaretini biçim kodu olarak okuduğundan kendi otomatik güncelleme kanalında (v0.2.1) 142.549 karşılık alır. Tüm karşılıklar için v0.3.0 ZIP’ini mevcut yama klasörüne çıkarıp `Kur.cmd` çalıştır. Eski yedeklerini ve `config.json` dosyanı koru.
+
+Doğrulamada yeniden oluşturulan dil tablosu özgün Epic verisiyle kayıt kayıt karşılaştırıldı. 33.008 kayıt özgün değerini koruyor. Bu sayı özel adları ve boş alanları da içerir. Sürüm, İngilizce dil tablosunu günceller. Ayrı Lua dosyalarındaki kart ve posta arayüzü düzenlemeleri bu paketin kapsamı dışında. Oyun içi ekran yerleşimi ile Steam ve doğrudan kurulum sürümleri ayrıca doğrulanmalı.
+
 ## v0.2.0
 
 Epic PC'nin 27950529 numaralı oyun verisinde **135.729 Türkçe karşılık** doğrulandı. 167.300 metin kaydından 31.571'i özgün haliyle kaldı. Önceki çalışma kataloğundan yedi metin, oyun güncellemesiyle kullanıldıkları bağlam değiştiği için ayrıldı. Yeni 34 kayıtta da özgün metin korunur.

@@ -1,3 +1,16 @@
+$script:EndfieldCatalogDirectory = 'translations/v0.3'
+
+function Get-EndfieldConfiguredCatalog {
+ param([Parameter(Mandatory)][string]$RepositoryRoot,[string]$Configured)
+ $default = "$script:EndfieldCatalogDirectory/catalog.json"
+ if (-not $Configured) { return $default }
+ $path = [IO.Path]::GetFullPath($Configured, $RepositoryRoot)
+ foreach ($previous in @('translations/catalog.json','translations/current/catalog.json',$default)) {
+  if ($path -eq [IO.Path]::GetFullPath($previous, $RepositoryRoot)) { return $default }
+ }
+ return $Configured
+}
+
 function Get-EndfieldReleaseVersion {
  param([Parameter(Mandatory)][string]$Text)
  if($Text -notmatch '^\d+\.\d+\.\d+(?:\.\d+)?$'){throw 'Çeviri sürümü geçerli değil.'}
@@ -13,7 +26,7 @@ function Test-EndfieldReleaseDescriptor {
  $prefix=Test-EndfieldRepository $Repository $Branch
  if($Descriptor.schema -ne 'endfield.translation_release.v1'){throw 'Çeviri sürüm bildirimi desteklenmiyor.'}
  [void](Get-EndfieldReleaseVersion ([string]$Descriptor.version))
- if($Descriptor.catalog_path -ne 'translations/current/catalog.json'){throw 'Uzak katalog yolu izinli konumla eşleşmiyor.'}
+ if($Descriptor.catalog_path -cne "$script:EndfieldCatalogDirectory/catalog.json"){throw 'Uzak katalog yolu izinli konumla eşleşmiyor.'}
  if($Descriptor.catalog_sha256 -notmatch '^[a-fA-F0-9]{64}$'){throw 'Uzak katalog SHA-256 geçersiz.'}
  if($Descriptor.catalog_bytes -isnot [long] -and $Descriptor.catalog_bytes -isnot [int]){throw 'Katalog boyutu tam sayı olmalı.'}
  if($Descriptor.catalog_bytes -lt 1 -or $Descriptor.catalog_bytes -gt 67108864){throw 'Uzak katalog boyutu sınırı aşıyor.'}
@@ -63,13 +76,14 @@ function Update-EndfieldTranslationCatalog {
  param([Parameter(Mandatory)][string]$RepositoryRoot,[Parameter(Mandatory)][string]$LocalCatalog,[string]$Repository='simulasyoncan91/endfield-turkce-yama',[string]$Branch='main',[bool]$Enabled=$true)
  $local=[IO.Path]::GetFullPath($LocalCatalog);if(-not [IO.File]::Exists($local)){throw 'Yerel onaylı katalog bulunamadı.'}
  [void](Test-EndfieldCompactCatalogBytes ([IO.File]::ReadAllBytes($local)))
- $state=Join-Path $RepositoryRoot 'state\catalog_updates';[void][IO.Directory]::CreateDirectory($state);$pointer=Join-Path $state 'current.json'
  $selected=$local;$currentVersion=[Version]'0.0.0';$currentHash=(Get-FileHash -LiteralPath $local -Algorithm SHA256).Hash.ToLowerInvariant()
- $localDescriptor=Join-Path $RepositoryRoot 'translations\current\latest.json'
+ $localDescriptor=Join-Path $RepositoryRoot "$script:EndfieldCatalogDirectory/latest.json"
  if([IO.File]::Exists($localDescriptor)){
   try{$d=Get-Content -LiteralPath $localDescriptor -Raw|ConvertFrom-Json;$v=Get-EndfieldReleaseVersion ([string]$d.version);if($d.catalog_sha256 -eq $currentHash){$currentVersion=$v}}catch{Write-Verbose 'Local release descriptor unavailable; catalog itself remains verified.'}
  }
- if(-not $Enabled){return [pscustomobject]@{CatalogPath=$local;Version=$currentVersion.ToString();Status='LOCAL_ONLY'}}
+ $defaultCatalog=[IO.Path]::GetFullPath("$script:EndfieldCatalogDirectory/catalog.json",$RepositoryRoot)
+ if(-not $Enabled -or $local -ne $defaultCatalog){return [pscustomobject]@{CatalogPath=$local;Version=$currentVersion.ToString();Status='LOCAL_ONLY'}}
+ $state=Join-Path $RepositoryRoot 'state\catalog_updates\v0.3';[void][IO.Directory]::CreateDirectory($state);$pointer=Join-Path $state 'current.json'
  if([IO.File]::Exists($pointer)){
   try{
    $saved=Get-Content -LiteralPath $pointer -Raw|ConvertFrom-Json;if($saved.repository -ne $Repository -or $saved.branch -ne $Branch){throw 'Cache repository differs'};$v=Get-EndfieldReleaseVersion ([string]$saved.version);$cache=Join-Path $state ([string]$saved.file)
@@ -81,7 +95,7 @@ function Update-EndfieldTranslationCatalog {
  }
  try{
   $prefix=Test-EndfieldRepository $Repository $Branch
-  $bytes=Get-EndfieldHttpsBytes ($prefix+'translations/current/latest.json') 32768
+  $bytes=Get-EndfieldHttpsBytes ($prefix+"$script:EndfieldCatalogDirectory/latest.json") 32768
   $descriptor=[Text.UTF8Encoding]::new($false,$true).GetString($bytes)|ConvertFrom-Json
   $catalogUri=Test-EndfieldReleaseDescriptor $descriptor $Repository $Branch;$next=Get-EndfieldReleaseVersion ([string]$descriptor.version)
   if($next -lt $currentVersion){return [pscustomobject]@{CatalogPath=$selected;Version=$currentVersion.ToString();Status='REMOTE_OLDER_IGNORED'}}

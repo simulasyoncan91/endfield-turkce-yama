@@ -226,6 +226,31 @@ def expected_tokens(identifier, source):
     return result
 
 REVIEWED_PERCENTAGE_PINS = {
+    '-755762613469380418': (
+        'd5b19d154f6e86c5e04fb0ebf7fd6f7acaa4bc2e0161ed6d45945d865dd40f3a',
+        'e0e71edfcee89f25bf613766d53fc2837688568b287a25a50f2bfca6e5c53536',
+        '% c',
+    ),
+    '6179763588289635521': (
+        'cb011c88565b82f9fede937f53ff256c9d34d0904c81a08f502815007ee477ae',
+        'af5e5a6f2000929c8f45a3ddb8c55ee4559cd3828c8a301c44cf36110493c8fd',
+        '% c',
+    ),
+    '8030987137292754353': (
+        'c34d7e0564b6d90e53f923a520042138d1b362719c276edd362763c00fd90924',
+        'a686d4b251053d1c4f9c3204b122c22955ac6d4de8ea34b2b305bd8be1158d36',
+        '% c',
+    ),
+    '8490627638516091319': (
+        '8bc89173960d3685b91b7aca8944eef3f41a8bb41da6d7a84b161b8e3ec51214',
+        '3d1c5483047e7a1794cfc14e658619fd3b0b1c1067c20b033dab23bfeecbbb3e',
+        '% c',
+    ),
+    '8923185580538043485': (
+        '85de704886ba0b2c2966bcf552ade20d9025c70f0431552c9af559727fe96c02',
+        'c0a8f3def94cfc3a43716b5a968de215e99b3d241283d073bdf7bfa0bc0e88d6',
+        '% c',
+    ),
     '-5389301694388063118': (
         '397878d67c35831c2fb1ffcfb2a6d7f846d05eb06d932553fe4b7532fa4023b7',
         '72918ebbd12716caafb4deecfeefb5d781603e893605676936137ec08cd04b2b',
@@ -240,7 +265,7 @@ REVIEWED_PERCENTAGE_PINS = {
 
 
 def reviewed_percentage_tokens_match(identifier, source, translation, expected, actual):
-    """Preserve baseline matching except for two fixed, independently read texts."""
+    """Accept a literal percent only for its reviewed source and translation pair."""
     expected = list(expected)
     pin = REVIEWED_PERCENTAGE_PINS.get(identifier)
     if (pin is not None

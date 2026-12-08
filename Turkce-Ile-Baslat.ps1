@@ -60,11 +60,10 @@ if($found.Count -ne 1){
  throw 'Oyun konumu belirsiz. config.json GameData/Platform veya -GameData ile bir kurulum seç.'
 }
 $install=$found[0];if($install.Platform -eq 'Ambiguous'){throw 'Aynı kurulum birden fazla platforma ait görünüyor; platform kanıtını kontrol et.'}
-$approved=if($Catalog){$Catalog}else{Get-EndfieldConfigValue $config 'ApprovedCatalog' 'translations\current\catalog.json'}
-if(-not $Catalog -and ($approved -replace '\\','/') -eq 'translations/catalog.json'){$approved='translations/current/catalog.json'}
-if(-not [IO.Path]::IsPathRooted($approved)){$approved=Join-Path $repositoryRoot $approved}
+$approved=if($Catalog){$Catalog}else{Get-EndfieldConfiguredCatalog -RepositoryRoot $repositoryRoot -Configured $config.ApprovedCatalog}
+$approved=[IO.Path]::GetFullPath($approved,$repositoryRoot)
 $repo=Get-EndfieldConfigValue $config 'UpdateRepository' 'simulasyoncan91/endfield-turkce-yama';$branch=Get-EndfieldConfigValue $config 'UpdateBranch' 'main';$enabled=[bool](Get-EndfieldConfigValue $config 'CheckTranslationUpdates' $true)
-if($NoRemote){$enabled=$false}
+if($NoRemote -or $Catalog){$enabled=$false}
 $release=Update-EndfieldTranslationCatalog -RepositoryRoot $repositoryRoot -LocalCatalog $approved -Repository $repo -Branch $branch -Enabled $enabled
 Write-Host ("Çeviri kataloğu: {0} ({1})" -f $release.Version,$release.Status)
 Invoke-EndfieldApplyChecked $repositoryRoot $install.GameData $release.CatalogPath

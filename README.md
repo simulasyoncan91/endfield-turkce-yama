@@ -13,7 +13,7 @@
 
 Windows PC için OCR kullanmadan hazırlanan topluluk çevirisi ve yerel kurulum aracı. Epic Games, Steam ve doğrudan resmî kurulum konumları tespit edilir; dosya biçimi her kurulumda yeniden doğrulanır. Türkçe karşılıklar metin kimlikleriyle eşleştirilir; oyun güncellendiğinde uyumlu kayıtlar yeni özgün kaynaklardan yeniden paketlenir.
 
-**v0.2.0** ile Epic PC'nin 27950529 sürümünde 135.729 Türkçe karşılık doğrulandı. 167.300 metin kaydının 31.571'i özgün haliyle kalır. Kurmak için [v0.2.0 yayın paketini](https://github.com/simulasyoncan91/endfield-turkce-yama/releases/tag/v0.2.0) indirin. 0.1.x kurucusu kullanıyorsanız yeni ZIP'i mevcut yama klasörüne çıkarın ve yerel yedeklerinizi koruyun. [Güncel kapsam](translations/current/progress.json) · [Sürüm notları](docs/SURUM_NOTLARI.md)
+**v0.3.0** ile Epic PC’nin 29286495 numaralı sürümündeki 175.562 metin kaydından 142.554’ü Türkçe okunabiliyor. 33.008 kayıt özgün değerini koruyor. [v0.3.0 kurulum ZIP’ini indir](https://github.com/simulasyoncan91/endfield-turkce-yama/releases/tag/v0.3.0). v0.2.0 kurucusu otomatik güncellemeyle 142.549 karşılık alır. Beş ek metin için yeni ZIP’i mevcut yama klasörüne çıkar ve yerel yedeklerini koru. [Güncel kapsam](translations/v0.3/progress.json) · [Sürüm notları](docs/SURUM_NOTLARI.md)
 
 ## Amaç ve dosya değişikliği hakkında
 
@@ -27,7 +27,7 @@ Paketleri okumak ve yeniden hazırlamak için kullanılan iki açık kaynak VFS 
 
 **Epic Games aracılığıyla indirilen sürümde çalıştı. Steam ve doğrudan kurulum sürümlerinde henüz denenmedi.** Şimdilik gerçek oyun testleri Epic sürümüne odaklanır. Steam ve doğrudan kurulum için konum bulma desteği vardır; bu destek oyun içi uyumluluğun doğrulandığı anlamına gelmez.
 
-1. [Yayın ZIP'ini](https://github.com/simulasyoncan91/endfield-turkce-yama/releases/tag/v0.2.0) oyun klasörünün dışında bir yere çıkar. Güncelleme yapıyorsan mevcut yama klasörünü ve oradaki `state/` yedeklerini koru.
+1. [Yayın ZIP'ini](https://github.com/simulasyoncan91/endfield-turkce-yama/releases/tag/v0.3.0) oyun klasörünün dışında bir yere çıkar. Güncelleme yapıyorsan mevcut yama klasörünü ve oradaki `state/` yedeklerini koru.
 2. Dosya Gezgini'nde **çıkarılan yama klasörünü** aç. Adres çubuğuna `powershell` yazıp Enter'a bas. Bu yeni pencerede `pwsh --version` en az **7.5**, `python --version` en az **3.9** göstermeli. `python` komutu yoksa `py -3 --version` kullan. Eksikse [PowerShell](https://learn.microsoft.com/powershell/scripting/install/installing-powershell-on-windows) veya [Python](https://www.python.org/downloads/windows/) kurup yeni bir pencere aç.
 3. Resmî oyun güncellemesini bitir, oyunu ve oyuna ait başlatıcıyı kapat. Tek kurulum varsa **Kur.cmd**'ye çift tıkla. Hem Epic hem Steam varsa açtığın pencerede Epic için `.\Kur.cmd -Platform Epic`, Steam için `.\Kur.cmd -Platform Steam` çalıştır. Kurucu seçimini sonraki açılışlar için kaydeder. Masaüstü kısayolu istiyorsan seçtiğin komuta `-CreateShortcut` ekle. Tek kurulum için örnek komut `.\Kur.cmd -CreateShortcut`.
 4. Aynı platformda birden fazla kopya varsa kurucunun listelediği tam veri yolunu da ver. Örneğin Epic için aşağıdaki komutta örnek yolu kendi **Endfield_Data** klasörünle değiştir.
