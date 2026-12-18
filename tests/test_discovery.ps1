@@ -20,5 +20,69 @@ $x=@(Get-EndfieldInstallations -GameData $steamData -EpicManifestDirectory $epic
 [IO.File]::WriteAllText((Join-Path $lib 'steamapps\appmanifest_4732690.acf'),'"AppState" { "appid" "4732690" "installdir" "..\\..\\escape" }')
 $x=@(Get-EndfieldInstallations -EpicManifestDirectory $noEpic -SteamRoots @($steam) -SkipRegistry -SkipKnownRoots);Assert-True ($x.Count -eq 0) 'Steam traversal not refused'
 $threw=$false;try{ConvertFrom-EndfieldValveKeyValues '"x" { "key" "a" "key" "b" }'|Out-Null}catch{$threw=$true};Assert-True $threw 'Duplicate VDF key not refused'
-@{status='PASS';tests=8;fixture=$root;game_launches=0;game_writes=0}|ConvertTo-Json|Set-Content -LiteralPath (Join-Path $workspace 'state\tests\review\discovery_test_result.json')
-Write-Output 'PASS: 8 synthetic discovery checks; no launcher/game executed.'
+
+# New Epic launcher: the journal can contain a header, historical states, and a partial last line.
+$journal = Join-Path $root 'installations.jsonl'
+$v2 = Join-Path $root 'Custom Epic folder'
+$v2Game = Join-Path $v2 'games\Arknights Endfield'
+$v2Data = New-FakeGame $v2Game
+[IO.File]::WriteAllBytes((Join-Path $v2 'Launcher.exe'),[byte[]]@())
+$other = Join-Path $root 'ArknightsEndfieldTest'
+$otherData = New-FakeGame $other
+$opts = @{ EpicManifestDirectory=$noEpic; EpicInstallationsPath=$journal; SkipRegistry=$true; SkipKnownRoots=$true }
+function New-EpicJournalLine([hashtable]$Changes = @{}) {
+    $row = @{ installationId='test-a'; complete=$true; dir=$v2; platform='Windows'; artifactId='example'
+        version='1.0.0'; launchExecutable='Launcher.exe'; writtenAt='2026-01-01T10:00:00Z' }
+    foreach ($key in $Changes.Keys) { $row[$key] = $Changes[$key] }
+    ConvertTo-Json -InputObject $row -Compress
+}
+$first = New-EpicJournalLine
+$pending = New-EpicJournalLine @{complete=$false; writtenAt='2026-01-01T10:01:00Z'}
+$done = New-EpicJournalLine @{writtenAt='2026-01-01T10:02:00Z'}
+@('{"version":1,"entries":1}', $first, '{broken', $pending, $done, '{"dir":') | Set-Content -LiteralPath $journal
+$x = @(Get-EndfieldInstallations @opts -DirectRoots @($v2))
+Assert-True ($x.Count -eq 1 -and $x[0].Platform -eq 'Epic' -and $x[0].GameData -eq $v2Data -and
+    $x[0].Manifest -eq $journal -and $x[0].OfficialLauncher -eq (Join-Path $v2 'Launcher.exe')) 'Epic journal discovery failed'
+@($pending, $first) | Set-Content -LiteralPath $journal
+$x = @(Get-EndfieldInstallations @opts -DirectRoots @($v2Game))
+Assert-True ($x.Count -eq 0) 'Stale or direct evidence revived a pending Epic installation'
+@($first,(New-EpicJournalLine @{complete=$false})) | Set-Content -LiteralPath $journal
+$x = @(Get-EndfieldInstallations @opts)
+Assert-True ($x.Count -eq 0) 'Last Epic state did not win a timestamp tie'
+@($first,(New-EpicJournalLine @{dir=$other; writtenAt='2026-01-01T10:01:00Z'})) | Set-Content -LiteralPath $journal
+$x = @(Get-EndfieldInstallations @opts)
+Assert-True ($x.Count -eq 1 -and $x[0].GameData -eq $otherData) 'Moved Epic installation returned its previous path'
+@($first,(New-EpicJournalLine @{installationId='test-b'; dir=($v2+'\')})) | Set-Content -LiteralPath $journal
+$x = @(Get-EndfieldInstallations @opts)
+Assert-True ($x.Count -eq 1 -and $x[0].GameData -eq $v2Data) 'Duplicate Epic entries were not merged'
+@(
+    New-EpicJournalLine @{installationId='wrong-title'; dir=$direct}
+    New-EpicJournalLine @{installationId='array-dir'; dir=@($v2)}
+    New-EpicJournalLine @{dir='.\ArknightsEndfieldTest'}
+    New-EpicJournalLine @{installationId='traversal'; dir=($other+'\..\ArknightsEndfieldTest')}
+    New-EpicJournalLine @{dir=42}
+    New-EpicJournalLine @{installationId='wrong-bool'; complete='false'}
+    New-EpicJournalLine @{writtenAt='bad'}
+    New-EpicJournalLine @{installationId=''}
+    New-EpicJournalLine @{installationId='bad-platform'; platform='Linux'}
+    New-EpicJournalLine @{installationId='bad-game'; launchExecutable='OtherGame.exe'}
+    New-EpicJournalLine @{installationId='bad-exe'; launchExecutable='..\Launcher.exe'}
+    New-EpicJournalLine @{installationId='missing-files'; dir=(Join-Path $root 'ArknightsEndfieldBad')}
+    'null'
+    '[' + $first + ']'
+) | Set-Content -LiteralPath $journal
+$x = @(Get-EndfieldInstallations @opts)
+Assert-True ($x.Count -eq 0) 'Invalid Epic record, path, title or platform accepted'
+@($first,(New-EpicJournalLine @{complete='false'}),'{') | Set-Content -LiteralPath $journal
+$x = @(Get-EndfieldInstallations @opts -GameData $v2Data)
+Assert-True ($x.Count -eq 1 -and $x[0].Platform -eq 'Epic') 'Malformed entries hid an explicit Epic installation'
+$opts.EpicManifestDirectory = $epic
+@{DisplayName='Arknights: Endfield'; InstallLocation=$v2; bIsIncompleteInstall=$false} |
+    ConvertTo-Json | Set-Content -LiteralPath (Join-Path $epic 'same.item')
+$x = @(Get-EndfieldInstallations @opts)
+Assert-True ($x.Count -eq 2 -and @($x | Where-Object GameData -eq $v2Data).Count -eq 1) 'Legacy and journal evidence failed to coexist'
+$pending | Set-Content -LiteralPath $journal
+$x = @(Get-EndfieldInstallations @opts)
+Assert-True ($x.Count -eq 1 -and $x[0].GameData -eq $data) 'Stale .item revived an incomplete Epic install'
+@{status='PASS';tests=17;fixture=$root;game_launches=0;game_writes=0}|ConvertTo-Json|Set-Content -LiteralPath (Join-Path $workspace 'state\tests\review\discovery_test_result.json')
+Write-Output 'PASS: 17 synthetic discovery checks; no launcher/game executed.'

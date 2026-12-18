@@ -1,8 +1,8 @@
 {
   "schema": "endfield.public_distribution_manifest.v1",
-  "version": "0.3.0",
-  "source_build": 29286495,
-  "translated": 142554,
+  "version": "0.3.1",
+  "source_build": 29645590,
+  "translated": 143793,
   "files": [
     {
       "path": ".gitattributes",
@@ -56,8 +56,8 @@
     },
     {
       "path": "README.md",
-      "bytes": 9396,
-      "sha256": "c0e494bfd5ddce03d00f53a79c15603d7bb311df5ff2f7ce78d0e80b9b0964d6"
+      "bytes": 9538,
+      "sha256": "8ecb895a7bae7bf7032f4c5e3c8849b7ad48b4beb954e76a50adaed8b4db5665"
     },
     {
       "path": "SECURITY.md",
@@ -81,8 +81,8 @@
     },
     {
       "path": "bin/Find-Endfield.ps1",
-      "bytes": 9063,
-      "sha256": "33e3bed2457007cdcc0da411aadd7e693be6ce8c0a47ffd9369ea7fb941b0fa4"
+      "bytes": 13082,
+      "sha256": "40c263b74522ed58e7b84c63f8896e796653c19f694824d3dee4c7eae2238a7e"
     },
     {
       "path": "bin/Update-TranslationCatalog.ps1",
@@ -156,13 +156,13 @@
     },
     {
       "path": "docs/MANUEL_KURULUM.md",
-      "bytes": 6521,
-      "sha256": "09e1138b91a2c0adefe7a3a33e98e6d75b56770ec2c19bfb45b67ec005bbfc0a"
+      "bytes": 6907,
+      "sha256": "e7caf083e2b041cc101571b2a8dbce07cf0237e23da3a11401d9868cea40d00e"
     },
     {
       "path": "docs/SURUM_NOTLARI.md",
-      "bytes": 4256,
-      "sha256": "2a4f63a7ad4df3c677034ab109cb5bcf60bfcf23994c69784bbfc693faf2aa8c"
+      "bytes": 5945,
+      "sha256": "b7a662d836fbe9146fabdef63f7c1c52a3cbeeb0812157ed20be5e3853c9f0ab"
     },
     {
       "path": "docs/THIRD_PARTY_NOTICES.md",
@@ -191,8 +191,8 @@
     },
     {
       "path": "tests/test_discovery.ps1",
-      "bytes": 3682,
-      "sha256": "69ed29dff9c8b9bf1686eac03f04d2689786e818e8f60bd4283dccc6ceae49a6"
+      "bytes": 8048,
+      "sha256": "2e47a029621101c5a0c0119ca0fb53786f3c6e6fd5eed11a46f598bfc1d0bd63"
     },
     {
       "path": "tests/test_percent_literal04.py",
@@ -231,18 +231,18 @@
     },
     {
       "path": "translations/current/catalog.json",
-      "bytes": 44955737,
-      "sha256": "89dedefffc71526687945e625bee02134cfe878f7b4ebc070cf9d0645a3e1b71"
+      "bytes": 45365146,
+      "sha256": "816c2a8327dc8225ab2c2064c73448917b76b6d20becb93933f07469996a0e72"
     },
     {
       "path": "translations/current/latest.json",
       "bytes": 223,
-      "sha256": "bc8837248402914c929ada505450d7a2f077180a8d63f2edaec78be53ba7fea9"
+      "sha256": "cf6d9aca76866d938f1d3d445d0f7bfa4b8154b676261111c82c53e338535ded"
     },
     {
       "path": "translations/current/progress.json",
       "bytes": 155,
-      "sha256": "bd3560e4acfa72c7df723cbac6ef751a75f414ef90a3317a3a8741c865ba9e96"
+      "sha256": "b02387d0a845f9d7d4f3c958a701a1ab1c63f79c04e0b647170b57f8f1ed51ca"
     },
     {
       "path": "translations/latest.json",
@@ -256,18 +256,18 @@
     },
     {
       "path": "translations/v0.3/catalog.json",
-      "bytes": 44957425,
-      "sha256": "0000fb86b6d013fc452f58072738dd24fdd95dc7d1139c74e766f3e476c56643"
+      "bytes": 45366834,
+      "sha256": "3d2773772b85af4be49068909b40e170f6de9859d4f5ff8bac438ffffb435826"
     },
     {
       "path": "translations/v0.3/latest.json",
       "bytes": 220,
-      "sha256": "6f7421c1dea212ac2c2d88f055f591e7ea727287ab0700fc43c3d9fc1f17e38b"
+      "sha256": "b7d46696342872ae7a05055d4dd30bae427df3523f3e2fd8eb9dd455ee10d8ff"
     },
     {
       "path": "translations/v0.3/progress.json",
       "bytes": 155,
-      "sha256": "d612d2d2a2dd2a23ddd7fc11d77a4ae6b80cd82aec0679fbdc6d9267909dd244"
+      "sha256": "b12e6cd6cbd000bf0c6777ded7ef8f65661e56dbb97cea360654c0a168dc62e8"
     }
   ]
 }

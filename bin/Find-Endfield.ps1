@@ -40,6 +40,51 @@ function Resolve-EndfieldGameData {
     }
 }
 
+# Epic's per-user JSONL file is a journal, not a list of current installs.
+# Read untrusted data only. Never use a journal entry as a command to launch.
+function Read-EndfieldEpicInstallations {
+    param([string]$Path)
+    if (-not [IO.File]::Exists($Path)) { return }
+    $latest = @{}
+    $lineNumber = 0
+    try {
+        foreach ($line in [IO.File]::ReadLines($Path)) {
+            $lineNumber++
+            try {
+                $row = ConvertFrom-Json -InputObject $line -AsHashtable -NoEnumerate -DateKind String -Depth 16 -ErrorAction Stop
+                if ($row -isnot [Collections.IDictionary] -or $row['complete'] -isnot [bool]) { continue }
+                $valid = $true
+                foreach ($field in 'installationId','dir','platform','launchExecutable','artifactId','version','writtenAt') {
+                    if ($row[$field] -isnot [string] -or [string]::IsNullOrWhiteSpace($row[$field])) { $valid = $false; break }
+                }
+                if (-not $valid) { continue }
+                $dir = $row['dir']
+                # Accept absolute local drive paths only, without device names, ADS or traversal.
+                if ($dir -notmatch '^[a-z]:[\\/][^:*?"<>|\x00-\x1f]+$' -or $dir -match '[\\/]\.{1,2}([\\/]|$)' -or
+                    -not [IO.Path]::IsPathFullyQualified($dir)) { continue }
+                $root = [IO.Path]::TrimEndingDirectorySeparator([IO.Path]::GetFullPath($dir))
+                $stamp = [DateTimeOffset]::MinValue
+                if ($row['writtenAt'] -notmatch '^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}' -or
+                    -not [DateTimeOffset]::TryParse($row['writtenAt'],[Globalization.CultureInfo]::InvariantCulture,
+                        [Globalization.DateTimeStyles]::AssumeUniversal,[ref]$stamp)) { continue }
+                $id = $row['installationId']
+                if ($latest.ContainsKey($id) -and $stamp -lt $latest[$id].Stamp) { continue }
+                $latest[$id] = [pscustomobject]@{ Root=$root; Complete=$row['complete']; Platform=$row['platform']
+                    Executable=$row['launchExecutable']; Stamp=$stamp; Line=$lineNumber }
+            } catch { Write-Verbose "Skipped malformed Epic journal entry at line $lineNumber" }
+        }
+    } catch { Write-Verbose 'Could not read the Epic installation journal'; return }
+    $byRoot = @{}
+    foreach ($entry in $latest.Values | Sort-Object Stamp,Line) {
+        if ($entry.Platform -ne 'Windows' -or $entry.Executable -notmatch '^(\.[\\/])?Launcher\.exe$') { continue }
+        # Artifact IDs are opaque. Confirm the title from the folder or the game's nested layout.
+        if ([IO.Path]::GetFileName($entry.Root) -notmatch '^Arknights[ _-]*Endfield[a-z0-9_-]*$' -and
+            -not [IO.Directory]::Exists((Join-Path $entry.Root 'games\Arknights Endfield\Endfield_Data'))) { continue }
+        $byRoot[$entry.Root] = $entry
+    }
+    $byRoot.Values
+}
+
 function Get-EndfieldInstallations {
     [CmdletBinding()]
     param(
@@ -48,17 +93,33 @@ function Get-EndfieldInstallations {
         [string[]]$SteamRoots = @(),
         [string[]]$DirectRoots = @(),
         [switch]$SkipRegistry,
-        [switch]$SkipKnownRoots
+        [switch]$SkipKnownRoots,
+        [string]$EpicInstallationsPath
     )
     $found = [Collections.Generic.List[object]]::new()
     function Add-EndfieldCandidate([string]$Candidate,[string]$Platform,[string]$Evidence,[string]$Manifest,[string]$SteamRoot) {
         foreach ($data in @(Resolve-EndfieldGameData $Candidate)) {
+            if ($Platform -ne 'Steam' -and $incompleteEpic.Contains($data)) { continue }
             $launch = $null
             $ancestors = @([IO.Path]::GetFullPath($Candidate),[IO.Path]::GetDirectoryName($data))
             $a = [IO.Path]::GetDirectoryName($data)
             for ($i=0; $i -lt 3 -and $a; $i++) { $ancestors += $a; $a = [IO.Path]::GetDirectoryName($a) }
             foreach ($a in $ancestors | Select-Object -Unique) { $exe=Join-Path $a 'Launcher.exe'; if ([IO.File]::Exists($exe)) { $launch=[IO.Path]::GetFullPath($exe); break } }
             $found.Add([pscustomobject]@{Platform=$Platform;GameData=$data;InstallRoot=[IO.Path]::GetFullPath($Candidate);OfficialLauncher=$launch;LaunchUri=$(if($Platform -eq 'Steam'){'steam://rungameid/4732690'}else{$null});Evidence=$Evidence;Manifest=$Manifest;SteamRoot=$SteamRoot})
+        }
+    }
+    # Preserve isolated legacy manifest overrides. Callers can explicitly supply both paths.
+    if (-not $PSBoundParameters.ContainsKey('EpicInstallationsPath') -and
+        -not $PSBoundParameters.ContainsKey('EpicManifestDirectory') -and $env:LOCALAPPDATA) {
+        $EpicInstallationsPath = Join-Path $env:LOCALAPPDATA 'com.epicgames.eglv2\installations.jsonl'
+    }
+    $incompleteEpic = [Collections.Generic.HashSet[string]]::new([StringComparer]::OrdinalIgnoreCase)
+    foreach ($entry in Read-EndfieldEpicInstallations -Path $EpicInstallationsPath) {
+        if ($entry.Complete) {
+            Add-EndfieldCandidate $entry.Root 'Epic' 'Epic installation journal' $EpicInstallationsPath ''
+        } else {
+            # A known folder or an old .item must not revive an incomplete installation.
+            foreach ($data in Resolve-EndfieldGameData $entry.Root) { [void]$incompleteEpic.Add($data) }
         }
     }
     if ([IO.Directory]::Exists($EpicManifestDirectory)) {

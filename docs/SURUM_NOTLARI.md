@@ -1,5 +1,23 @@
 # Sürüm notları
 
+## v0.3.1
+
+Epic PC’nin **29645590** sürümüne **1.239 yeni Türkçe karşılık** eklendi. Mimino’nun öyküsü, replikleri ve becerileriyle Şanslı Havuç’un Harika Oyunları, Cadının Kara Yirmi Biri ve Grubun İsyanı artık Türkçe.
+
+- 176.833 kaydın 143.793’ü Türkçeye çevrildi. Özel adlar, simgeler ve boş alanlar dâhil 33.040 kayıt özgün hâlinde kaldı.
+- Önceki 142.554 çevirinin tamamı korundu. Kullanıldığı yer değişen dört metin yeniden kontrol edildi.
+- Kurucu, Epic Games Launcher’ın yeni kurulum kayıtlarını da okuyor. Böylece Epic ve GRYPHLINK aynı bilgisayarda kuruluysa Epic kopyasını seçebilirsin.
+
+### Nasıl güncellenir?
+
+v0.3.0 kullanıyorsan otomatik güncelleme açıkken **Turkce-Ile-Baslat.cmd** yeni metinleri alır. Yeni Epic algılama desteğini de kullanmak için **endfield-turkce-yama-v0.3.1.zip** dosyasını mevcut yama klasörüne çıkar. `state/` yedeklerini ve `config.json` dosyanı koru. Oyunu ve başlatıcısını kapatıp **Kur.cmd** dosyasını çalıştır. Birden fazla kurulum varsa yama klasöründe PowerShell açıp `.\Kur.cmd -Platform Epic` komutunu kullan. Oyun metin dilini **English (İngilizce)** seç.
+
+v0.2.0 kurucusu, v0.2.2 güncellemesiyle 143.788 karşılık alır. Eski kurucunun yüzde işaretini yanlış okuduğu beş metin için v0.3.1 paketini kur.
+
+### Kapsam ve doğrulama
+
+Her iki çeviri listesi de Epic oyun verisiyle kayıt kayıt karşılaştırıldı. Oyun içi ekran yerleşimi, Steam ve doğrudan kurulumlar bu sürümde sınanmadı. Paket İngilizce dil tablosuna uygulanır. Ayrı oyun betiklerinde yer alan kart ve posta düzenlemeleri pakete dâhil değildir.
+
 ## v0.3.0
 
 Epic PC’nin 29286495 numaralı sürümünde 175.562 dil tablosu kaydının 142.554’ü için Türkçe karşılık doğrulandı. Önceki yayına göre 7.161 çeviri kimliği eklendi, 336 eski kimlik güncel çeviri listesinden çıktı. Net artış 6.825 kayıt. Karakter aramasının geri sayımı, fabrika görünümündeki fare komutları ve Yarasız Liao’nun adı toplam 20 metinde düzeltildi.

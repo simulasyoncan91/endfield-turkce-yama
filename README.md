@@ -11,9 +11,13 @@
 
 # Arknights Endfield Türkçe Yama
 
-Windows PC için OCR kullanmadan hazırlanan topluluk çevirisi ve yerel kurulum aracı. Epic Games, Steam ve doğrudan resmî kurulum konumları tespit edilir; dosya biçimi her kurulumda yeniden doğrulanır. Türkçe karşılıklar metin kimlikleriyle eşleştirilir; oyun güncellendiğinde uyumlu kayıtlar yeni özgün kaynaklardan yeniden paketlenir.
+Bu topluluk yaması, Windows’ta Arknights: Endfield’in İngilizce metinlerini Türkçeye çevirir. Kurucu oyun güncellendiğinde değişmeyen metinlerin çevirilerini yeni sürüme aktarır.
 
-**v0.3.0** ile Epic PC’nin 29286495 numaralı sürümündeki 175.562 metin kaydından 142.554’ü Türkçe okunabiliyor. 33.008 kayıt özgün değerini koruyor. [v0.3.0 kurulum ZIP’ini indir](https://github.com/simulasyoncan91/endfield-turkce-yama/releases/tag/v0.3.0). v0.2.0 kurucusu otomatik güncellemeyle 142.549 karşılık alır. Beş ek metin için yeni ZIP’i mevcut yama klasörüne çıkar ve yerel yedeklerini koru. [Güncel kapsam](translations/v0.3/progress.json) · [Sürüm notları](docs/SURUM_NOTLARI.md)
+**v0.3.1 · Epic PC 29645590** — Mimino’nun öyküsü, replikleri ve becerileriyle Şanslı Havuç’un kart oyunlarına 1.239 yeni Türkçe karşılık eklendi. Toplam 176.833 kaydın 143.793’ü Türkçe. Özel adlar, simgeler ve boş alanlar dâhil 33.040 kayıt özgün hâlinde kaldı.
+
+[**v0.3.1 kurulum paketini indir**](https://github.com/simulasyoncan91/endfield-turkce-yama/releases/download/v0.3.1/endfield-turkce-yama-v0.3.1.zip) · [Sürüm notları](docs/SURUM_NOTLARI.md) · [Güncel kapsam](translations/v0.3/progress.json)
+
+**Daha önce kurduysan** v0.3.0 otomatik güncellemeyle yeni metinleri alır. Epic kurulumunu bulamıyorsan yeni paketi mevcut yama klasörüne çıkar, `state/` klasörünü ve `config.json` dosyanı koru, ardından **Kur.cmd** dosyasını çalıştır. v0.2.0 kurucusu 143.788 karşılık alır. Yüzde işareti içeren beş ek metin için yeni paketi kur.
 
 ## Amaç ve dosya değişikliği hakkında
 
@@ -25,9 +29,9 @@ Paketleri okumak ve yeniden hazırlamak için kullanılan iki açık kaynak VFS 
 
 ## Kurulum
 
-**Epic Games aracılığıyla indirilen sürümde çalıştı. Steam ve doğrudan kurulum sürümlerinde henüz denenmedi.** Şimdilik gerçek oyun testleri Epic sürümüne odaklanır. Steam ve doğrudan kurulum için konum bulma desteği vardır; bu destek oyun içi uyumluluğun doğrulandığı anlamına gelmez.
+**v0.3.1, Epic PC 29645590 oyun dosyalarıyla doğrulandı.** Kurucu, Epic Games Launcher’ın yeni kurulum kayıtlarını da tanır. Oyun içi ekran yerleşimi, Steam ve doğrudan kurulumlar bu sürümde sınanmadı.
 
-1. [Yayın ZIP'ini](https://github.com/simulasyoncan91/endfield-turkce-yama/releases/tag/v0.3.0) oyun klasörünün dışında bir yere çıkar. Güncelleme yapıyorsan mevcut yama klasörünü ve oradaki `state/` yedeklerini koru.
+1. [Yayın ZIP'ini](https://github.com/simulasyoncan91/endfield-turkce-yama/releases/tag/v0.3.1) oyun klasörünün dışında bir yere çıkar. Güncelleme yapıyorsan mevcut yama klasörünü ve oradaki `state/` yedeklerini koru.
 2. Dosya Gezgini'nde **çıkarılan yama klasörünü** aç. Adres çubuğuna `powershell` yazıp Enter'a bas. Bu yeni pencerede `pwsh --version` en az **7.5**, `python --version` en az **3.9** göstermeli. `python` komutu yoksa `py -3 --version` kullan. Eksikse [PowerShell](https://learn.microsoft.com/powershell/scripting/install/installing-powershell-on-windows) veya [Python](https://www.python.org/downloads/windows/) kurup yeni bir pencere aç.
 3. Resmî oyun güncellemesini bitir, oyunu ve oyuna ait başlatıcıyı kapat. Tek kurulum varsa **Kur.cmd**'ye çift tıkla. Hem Epic hem Steam varsa açtığın pencerede Epic için `.\Kur.cmd -Platform Epic`, Steam için `.\Kur.cmd -Platform Steam` çalıştır. Kurucu seçimini sonraki açılışlar için kaydeder. Masaüstü kısayolu istiyorsan seçtiğin komuta `-CreateShortcut` ekle. Tek kurulum için örnek komut `.\Kur.cmd -CreateShortcut`.
 4. Aynı platformda birden fazla kopya varsa kurucunun listelediği tam veri yolunu da ver. Örneğin Epic için aşağıdaki komutta örnek yolu kendi **Endfield_Data** klasörünle değiştir.
@@ -38,7 +42,7 @@ Paketleri okumak ve yeniden hazırlamak için kullanılan iki açık kaynak VFS 
 
 Sonraki açılışlarda **Turkce-Ile-Baslat.cmd** veya oluşturduğun kısayolu kullan. Oyun metin dilini **English / İngilizce** seç.
 
-Bu giriş, her açılışta hem GitHub'daki çeviri sürümünü hem kurulu oyun verisini denetler. Yeni çeviri varsa yalnız veri kataloğunu indirir; SHA-256/boyut kontrolünden sonra uyumlu kayıtları yeni özgün kaynaktan derler. Ağ yoksa doğrulanmış yerel katalogla devam eder. Kod veya kurucu betiği uzaktan indirilip çalıştırılmaz.
+Otomatik güncelleme açıksa başlatıcı, GitHub’daki çeviri listesiyle kurulu oyun verisini denetler. Yeni bir liste indirdiğinde boyutunu ve SHA-256 değerini kontrol eder. Bu değer, dosyanın içeriğinin değişip değişmediğini gösterir. Bağlantı yoksa doğrulanmış yerel listeyi kullanır. Kurucu güncellemeleri için yeni sürüm paketini indirmen gerekir.
 
 Kurulum yeri listelenmiyorsa `.\Kur.cmd -GameData 'D:\Oyunlar\Arknights Endfield\Endfield_Data'` komutundaki örnek yolu kendi klasörünle değiştir. Oyunu açmadan aynı başlatıcıyı denemek için `.\Turkce-Ile-Baslat.cmd -NoLaunch` çalıştır. Bu komut gerektiğinde yamayı uygular. Yalnız durum sorgulamak için manuel rehberdeki `-Mode Check` adımını kullan.
 

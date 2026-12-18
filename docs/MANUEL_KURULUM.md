@@ -17,7 +17,9 @@ $oyunVerisi = 'D:\Oyunlar\Arknights Endfield\Endfield_Data'
 pwsh -NoProfile -File .\Yenile-Ceviri.ps1 -Mode Check -GameData $oyunVerisi
 ```
 
-Temiz v0.3.0 kurulumunda `translations/v0.3/catalog.json` pakette hazır gelir. Menüde Türkçe görünmesi için oyunun metin dili **English / İngilizce** olmalı.
+Epic kopyan eski kurucuda görünmüyorsa v0.3.1 paketini mevcut yama klasörüne çıkar. `state/` klasörünü ve `config.json` dosyanı koru. Epic’i yeniden seçmek için oyunu ve başlatıcısını kapattıktan sonra yama klasöründe `.\Kur.cmd -Platform Epic` çalıştır. Bu komut yamayı uygular. Yalnızca denetlemek istiyorsan aşağıdaki hazırlık adımını kullan.
+
+Temiz v0.3.1 kurulumunda `translations/v0.3/catalog.json` pakette hazır gelir. Menüde Türkçe görünmesi için oyunun metin dili **English / İngilizce** olmalı.
 
 ## Çalışma kopyasını hazırla
 
@@ -77,10 +79,10 @@ Doğrudan kurulumda resmî başlatıcı otomatik bulunmazsa yerel `config.json` 
 
 ## Windows indirilen betiği engellerse
 
-“Betik dijital olarak imzalanmamış” hatası görürsen önce [sürüm sayfasından](https://github.com/simulasyoncan91/endfield-turkce-yama/releases/tag/v0.3.0) ZIP'in yanındaki aynı adlı `.sha256` dosyasını indir. ZIP'in bulunduğu klasörde PowerShell açıp aşağıdaki komutu çalıştır. Çıkan değeri `.sha256` dosyasındaki değerle karşılaştır.
+“Betik dijital olarak imzalanmamış” hatası görürsen önce [sürüm sayfasından](https://github.com/simulasyoncan91/endfield-turkce-yama/releases/tag/v0.3.1) ZIP'in yanındaki aynı adlı `.sha256` dosyasını indir. ZIP'in bulunduğu klasörde PowerShell açıp aşağıdaki komutu çalıştır. Çıkan değeri `.sha256` dosyasındaki değerle karşılaştır.
 
 ```powershell
-Get-FileHash -Algorithm SHA256 -LiteralPath '.\endfield-turkce-yama-v0.3.0.zip'
+Get-FileHash -Algorithm SHA256 -LiteralPath '.\endfield-turkce-yama-v0.3.1.zip'
 ```
 
 Değerler eşleşiyorsa Windows Dosya Gezgini'nde ZIP'e sağ tıkla, **Özellikler → Genel** altında **Engellemeyi kaldır** görünüyorsa seç ve **Uygula**'ya bas. ZIP'i tekrar çıkarıp kurulumu çalıştır. Bu işlem yalnızca seçtiğin indirmeyi etkiler. Kurumsal cihazında imzalı betik politikası uygulanıyorsa yöneticine başvur.
